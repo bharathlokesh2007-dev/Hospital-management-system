@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HospitalFlow | Patient Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">H</span><span>Hospital<span class="brand-light">Flow</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-item" href="#patients"><span class="nav-icon">▤</span> Patients</a>
+        <a class="nav-item" href="#operations"><span class="nav-icon">＋</span> Admissions</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-card"><div class="secure-icon">✓</div><strong>Secure workspace</strong><p>Your patient records are connected to your local hospital API.</p></div>
+        <div class="profile"><div class="avatar">HF</div><div><strong>Hospital Admin</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">H</span> HospitalFlow</div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions"><span class="api-indicator"><i></i> API workspace</span><div class="top-avatar">HA</div></div>
+      </header>
+
+      <section class="page-heading" id="overview">
+        <div><p class="eyebrow">HOSPITAL DASHBOARD</p><h1>Good to see you<span class="heading-dot">.</span></h1><p class="subheading">Manage patient admissions and medical records from one place.</p></div>
+        <button class="btn btn-primary" id="refreshBtn"><span>↻</span> Refresh patients</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total patients</span><span class="stat-icon purple">▤</span></div><div class="stat-value" id="totalPatients">—</div><div class="stat-note">Patients in your database</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Average age</span><span class="stat-icon green">✚</span></div><div class="stat-value" id="averageAge">—</div><div class="stat-note">Mean patient age (yrs)</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Distinct diseases</span><span class="stat-icon blue">✓</span></div><div class="stat-value" id="distinctDiseases">—</div><div class="stat-note">Unique conditions recorded</div></article>
+      </section>
+
+      <section class="content-grid" id="operations">
+        <article class="panel operation-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PATIENT OPERATIONS</p><h2>Manage a patient</h2></div><span class="panel-badge">CRUD</span></div>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="create">＋ Admit</button>
+            <button class="tab" data-tab="update">✎ Update</button>
+            <button class="tab" data-tab="lookup">⌕ Find</button>
+          </div>
+
+          <form id="patientForm" class="tab-panel active" data-panel="create">
+            <div class="form-title"><h3>Admit new patient</h3><p>Register a new patient record in the hospital system.</p></div>
+            <div class="form-grid">
+              <label class="field full"><span>Patient name</span><input name="patientName" placeholder="e.g. Aarav Sharma" required></label>
+              <label class="field"><span>Age</span><input name="age" type="number" min="0" max="150" placeholder="e.g. 34" required></label>
+              <label class="field"><span>Gender</span><select name="gender" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></label>
+              <label class="field"><span>Phone number</span><input name="phone" placeholder="10-digit phone number" required></label>
+              <label class="field"><span>Admission date</span><input name="admissionDate" type="date" required></label>
+              <label class="field full"><span>Disease / Diagnosis</span><input name="disease" placeholder="e.g. Viral Fever" required></label>
+            </div>
+            <div class="form-footer"><span class="hint">All fields are required.</span><button class="btn btn-primary" type="submit">Admit patient <span>→</span></button></div>
+          </form>
+
+          <form id="updateForm" class="tab-panel" data-panel="update">
+            <div class="form-title"><h3>Update patient details</h3><p>Enter the patient ID and the updated information.</p></div>
+            <div class="form-grid">
+              <label class="field full"><span>Patient ID</span><input name="patientId" type="number" min="1" placeholder="Enter patient ID" required></label>
+              <label class="field full"><span>Patient name</span><input name="patientName" placeholder="e.g. Aarav Sharma" required></label>
+              <label class="field"><span>Age</span><input name="age" type="number" min="0" max="150" placeholder="e.g. 34" required></label>
+              <label class="field"><span>Gender</span><select name="gender" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></label>
+              <label class="field"><span>Phone number</span><input name="phone" placeholder="10-digit phone number" required></label>
+              <label class="field"><span>Admission date</span><input name="admissionDate" type="date" required></label>
+              <label class="field full"><span>Disease / Diagnosis</span><input name="disease" placeholder="e.g. Viral Fever" required></label>
+            </div>
+            <div class="form-footer"><span class="hint">This sends a PUT request to /api/patients/{id}.</span><button class="btn btn-primary" type="submit">Save changes <span>→</span></button></div>
+          </form>
+
+          <div class="tab-panel" data-panel="lookup">
+            <div class="form-title"><h3>Find a patient</h3><p>Search by diagnosed disease or patient gender.</p></div>
+            <form id="diseaseSearch" class="search-form"><label class="field"><span>Disease</span><input name="disease" placeholder="e.g. Fever" required></label><button class="btn btn-primary" type="submit">Search <span>⌕</span></button></form>
+            <div class="divider"><span>OR SEARCH BY GENDER</span></div>
+            <form id="genderSearch" class="search-form"><label class="field"><span>Gender</span><select name="gender"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></label><button class="btn btn-dark" type="submit">Find patients <span>→</span></button></form>
+            <div id="lookupResults" class="lookup-results"><div class="empty-state compact"><span>⌕</span><p>Your search results will appear here.</p></div></div>
+          </div>
+        </article>
+
+        <aside class="panel quick-panel">
+          <p class="eyebrow">QUICK ACTION</p><h2>Patient lookup</h2><p class="quick-description">Retrieve one patient directly by their database ID.</p>
+          <form id="idSearch"><label class="field"><span>Patient ID</span><input name="id" type="number" min="1" placeholder="Enter patient ID" required></label><button class="btn btn-dark full-btn" type="submit">Get patient details <span>→</span></button></form>
+          <div class="quick-divider"></div>
+          <div class="delete-box"><div class="delete-icon">⌫</div><div><strong>Delete a patient</strong><p>This action cannot be undone.</p></div></div>
+          <form id="deleteForm"><label class="field"><span>Patient ID</span><input name="id" type="number" min="1" placeholder="ID to delete" required></label><button class="btn btn-outline-danger full-btn" type="submit">Delete patient</button></form>
+          <div id="singleResult" class="single-result"></div>
+        </aside>
+      </section>
+
+      <section class="panel patients-panel" id="patients">
+        <div class="panel-heading patients-heading"><div><p class="eyebrow">YOUR DATABASE</p><h2>All hospital patients</h2><p class="subheading small">Live data fetched from your Spring Boot API.</p></div><button class="btn btn-light" id="tableRefresh">↻ Reload</button></div>
+        <div class="table-wrap"><table><thead><tr><th>PATIENT NAME</th><th>AGE</th><th>GENDER</th><th>PHONE</th><th>DISEASE</th><th>ADMISSION DATE</th><th>ID</th></tr></thead><tbody id="patientsTable"><tr><td colspan="7"><div class="loading-state"><span class="spinner"></span> Loading patients...</div></td></tr></tbody></table></div>
+        <div class="table-bottom"><span id="tableCount">Waiting for patient data</span><span>Connected to <code>localhost:8090</code></span></div>
+      </section>
+      <footer>HospitalFlow <span>•</span> Patient Management Dashboard</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+com\example\hospital\Model\PatientEntity.class
+com\example\hospital\Repository\PatientRepository.class
+com\example\hospital\DAO\PatientDAO.class
+com\example\hospital\Service\PatientService.class
+com\example\hospital\Controller\PatientController.class
+com\example\hospital\HospitalApplication.class
